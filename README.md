@@ -1,6 +1,6 @@
 # RCS Number Checker API — official examples | CheckNumber
 
-This repository documents the CheckNumber RCS Number Checker API integration contract using facts from the expansion manifest.
+CheckNumber processes RCS checks in bulk. The `rcs` export contains two columns in order, `number` and `activated`. For operating system data, see the separate [RCS System Checker](https://docs.checknumber.ai/rcs-system-checker) product.
 
 - Product page: https://checknumber.ai/products/rcs
 - API base URL: `https://api.checknumber.ai`
@@ -21,7 +21,7 @@ curl -X POST "https://api.checknumber.ai/v1/gettasks" -H "X-API-Key: ${CHECKNUMB
 
 | Code | Name | Input | Limits | Result fields | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `rcs` | Number Checker | phone | 1–10,000,000 rows | `number, activated, system` | [docs](https://docs.checknumber.ai/rcs-checker) |
+| `rcs` | Number Checker | phone | 1–10,000,000 rows | `number, activated` | [docs](https://docs.checknumber.ai/rcs-checker) |
 
 ## Response and boundaries
 
@@ -40,13 +40,16 @@ Seven self-contained examples are provided under `examples/`: Python, Node.js, G
 - Pricing: https://checknumber.ai/pricing
 - OpenAPI contract: [openapi.yaml](openapi.yaml)
 
-Last reviewed: 2026-10-30.
-
-
-## Upload and billing limits verified 2026-10-30
+## Upload and billing limits
 
 | Task type | Minimum upload | Maximum upload | Minimum billable quantity |
 | --- | ---: | ---: | ---: |
 | `rcs` | 1 | 10,000,000 | 500 |
 
-Upload minimum and minimum billable quantity are different. A smaller accepted upload can still be billed at the stated minimum. Zero means no billing floor. A wholly failed/unprocessed task is not charged a fabricated minimum. Check current account pricing before submitting.
+A fully failed or unprocessed task incurs no minimum charge. Check your account pricing before submitting a file.
+
+## How long are results available?
+
+Download results within 60 days of task creation. After that, the task query returns HTTP 410 (`task_expired`) without a download link.
+
+Last reviewed: 2026-12-14.

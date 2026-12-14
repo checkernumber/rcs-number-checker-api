@@ -91,6 +91,8 @@ paths:
           description: Missing or invalid API key
         '404':
           description: Task not found
+        '410':
+          description: Task expired (task_expired) more than 60 days after creation. No download link is available.
         '500':
           description: Internal server error
   /v1/balance:
@@ -157,3 +159,7 @@ x-product-limits:
     min_items: 1
     max_items: 10000000
     min_billable_numbers: 500
+x-result-csv-columns:
+  rcs:
+    - number
+    - activated

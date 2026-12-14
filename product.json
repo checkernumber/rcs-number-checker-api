@@ -41,8 +41,7 @@
       "max_numbers": 10000000,
       "result_fields": [
         "number",
-        "activated",
-        "system"
+        "activated"
       ],
       "product_id": 20,
       "min_billable_numbers": 500,
@@ -52,5 +51,5 @@
   "pricing_url": "https://checknumber.ai/pricing",
   "maintainer": "CheckNumber",
   "license": "MIT",
-  "last_reviewed": "2026-10-30"
+  "last_reviewed": "2026-12-14"
 }
